@@ -16,7 +16,7 @@
         android:name="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
         tools:ignore="ProtectedPermissions" />
 
-    <!-- 24/7 Background Service & Chinese ROM Keep-Alive -->
+    <!-- 24/7 Background Service & ROM Keep-Alive -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
@@ -95,7 +95,7 @@
 
         <activity
             android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
-            android:name=".MainActivity"
+            android:name="com.viluong.ai.business.MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
             android:launchMode="singleTask"
@@ -111,7 +111,7 @@
 
         <!-- Notification Listener Service for Zalo, Messenger & Bank Transfer Alerts -->
         <service
-            android:name=".NotificationReaderService"
+            android:name="com.viluong.ai.business.NotificationReaderService"
             android:label="@string/notification_service_label"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
             android:enabled="true"
@@ -122,17 +122,17 @@
             </intent-filter>
         </service>
 
-        <!-- 24/7 Foreground Keep-Alive Service for Chinese ROMs & Notification Listener -->
+        <!-- 24/7 Foreground Keep-Alive Service -->
         <service
-            android:name=".AiForegroundService"
+            android:name="com.viluong.ai.business.AiForegroundService"
             android:enabled="true"
             android:exported="false"
             android:stopWithTask="false"
             android:foregroundServiceType="mediaPlayback|microphone" />
 
-        <!-- System Quick Settings Tile (strictly in Android pull-down shade) -->
+        <!-- System Quick Settings Tile -->
         <service
-            android:name=".QuickAssistantTileService"
+            android:name="com.viluong.ai.business.QuickAssistantTileService"
             android:exported="true"
             android:icon="@android:drawable/ic_btn_speak_now"
             android:label="@string/quick_tile_label"
@@ -144,7 +144,7 @@
 
         <!-- Auto-start after reboot -->
         <receiver
-            android:name=".BootCompletedReceiver"
+            android:name="com.viluong.ai.business.BootCompletedReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>
