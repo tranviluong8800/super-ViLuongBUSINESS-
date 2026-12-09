@@ -1,4 +1,4 @@
-package com.viluong.ai.business;
+Package com.viluong.ai.business;
 
 import android.app.Notification;
 import android.app.Person;
@@ -618,7 +618,7 @@ public class NotificationReaderService extends NotificationListenerService imple
     }
 
     private void purgeExpiredDedupeEntries(long now) {
-        Iterator> it = recentMessageCache.entrySet().iterator();
+        Iterator<Map.Entry<String, Long>> it = recentMessageCache.entrySet().iterator();
         while (it.hasNext()) {
             Map.Entry<String, Long> entry = it.next();
             if (entry.getValue() == null || (now - entry.getValue()) >= DEDUPE_WINDOW_MS) {
@@ -668,9 +668,7 @@ public class NotificationReaderService extends NotificationListenerService imple
                             out.message = msgText.toString().trim();
                             out.hasConcreteMessage = true;
                             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                                Person person = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-                                    ? msgBundle.getParcelable("sender_person", Person.class)
-                                    : msgBundle.getParcelable("sender_person");
+                                Person person = msgBundle.getParcelable("sender_person");
                                 if (person != null && person.getName() != null && !person.getName().toString().trim().isEmpty()) {
                                     out.sender = person.getName().toString().trim();
                                 }
