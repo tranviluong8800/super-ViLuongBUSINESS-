@@ -27,6 +27,11 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
+      - name: Fix Proguard for Gradle 9
+        run: |
+          sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" android/app/build.gradle
+          cat android/app/build.gradle | grep -n proguard
+
       - name: Build APK
         run: |
           cd android
