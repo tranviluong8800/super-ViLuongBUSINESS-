@@ -1,5 +1,7 @@
 package com.viluong.ai.business;
 
+import com.viluong.superbusiness.R;
+
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -1359,4 +1361,5 @@ public class ViLuongBridgePlugin extends Plugin {
         ret.put("spoken", !text.trim().isEmpty());
         call.resolve(ret);
     }
-                }
+            }
+            
