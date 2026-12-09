@@ -116,11 +116,11 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
         try {
             registerPlugin(ViLuongBridgePlugin.class);
         } catch (Exception ignored) {
         }
-        super.onCreate(savedInstanceState);
         configureRealSystemBars();
         setLockScreenOverlayActive(false);
         handleWakeIntent(getIntent());
