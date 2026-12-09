@@ -27,16 +27,15 @@ jobs:
       - name: Sync Capacitor
         run: npx cap sync android
 
-      - name: Fix Gradle 9 Proguard - Downgrade to 8.7
+      - name: Fix Gradle 9.6 + Proguard
         run: |
-          echo "--- Before ---"
           cat android/gradle/wrapper/gradle-wrapper.properties
-          sed -i "s/gradle-9.*/gradle-8.7-all.zip/" android/gradle/wrapper/gradle-wrapper.properties
-          sed -i "s/gradle-8.*/gradle-8.7-all.zip/" android/gradle/wrapper/gradle-wrapper.properties
-          echo "--- After ---"
+          sed -i "s/gradle-.*-all.zip/gradle-9.6.0-all.zip/" android/gradle/wrapper/gradle-wrapper.properties
+          sed -i "s/gradle-.*-bin.zip/gradle-9.6.0-all.zip/" android/gradle/wrapper/gradle-wrapper.properties
           cat android/gradle/wrapper/gradle-wrapper.properties
           find android node_modules -name "build.gradle" -type f -exec sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" {} +
-          echo "Fix proguard done"
+          find android node_modules -name "build.gradle.kts" -type f -exec sed -i "s/proguard-android.txt/proguard-android-optimize.txt/g" {} +
+          echo "Fix done"
 
       - name: Build APK
         run: |
