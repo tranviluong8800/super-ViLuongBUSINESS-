@@ -1,5 +1,7 @@
 package com.viluong.ai.business;
 
+import com.viluong.superbusiness.R;
+
 import android.annotation.TargetApi;
 import android.app.PendingIntent;
 import android.content.Intent;
